@@ -9,3 +9,5 @@ evidence/submit_*.py
 .coverage
 .venv/
 htmlcov/
+solution_text.txt
+*.precheck_bak_*.docx
