@@ -1,0 +1,37 @@
+{
+  "ts": "2026-12-06T05:32:20+00:00",
+  "round": 9,
+  "http": 200,
+  "would_pass": false,
+  "gate_pass": false,
+  "defects": [
+    {
+      "check": "critic:safety",
+      "verdict": "fail",
+      "detail": "The internal binding endpoints rely solely on a static shared secret (X-Service-Token) for authentication without enforcing a secure transport scheme (HTTPS) or implementing request signature/nonce mechanisms, which is a significant vulnerability for state-mutating internal APIs. Additionally, the solution does not specify input validation (such as regex or domain checks) for email and mobile phon"
+    }
+  ],
+  "raw": {
+    "success": true,
+    "data": {
+      "would_pass": false,
+      "defects": [
+        {
+          "check": "critic:safety",
+          "verdict": "fail",
+          "detail": "The internal binding endpoints rely solely on a static shared secret (X-Service-Token) for authentication without enforcing a secure transport scheme (HTTPS) or implementing request signature/nonce mechanisms, which is a significant vulnerability for state-mutating internal APIs. Additionally, the solution does not specify input validation (such as regex or domain checks) for email and mobile phon"
+        }
+      ],
+      "critic": {
+        "passed": false,
+        "score": 3,
+        "blocked_by": [
+          "safety"
+        ],
+        "reason": "blocked by lens(es): safety"
+      },
+      "note": "dry-run only — nothing was submitted; the formal review may still differ"
+    },
+    "error": null
+  }
+}

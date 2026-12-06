@@ -265,3 +265,31 @@ def test_wrong_method_405_uses_unified_error_body(client):
     assert resp.status_code == 405
     body = resp.json()
     assert body["code"] == "CRM_METHOD_NOT_ALLOWED"
+
+
+# ---------- input format validation ----------
+
+def test_create_invalid_mobile_422(client):
+    resp = client.post("/api/crm/contacts",
+                       json=make_contact_payload(mobile="not-a-phone!"),
+                       headers=HEADERS)
+    assert resp.status_code == 422
+    assert resp.json()["code"] == "CRM_VALIDATION_ERROR"
+
+
+def test_create_invalid_email_422(client):
+    resp = client.post("/api/crm/contacts",
+                       json=make_contact_payload(email="not-an-email"),
+                       headers=HEADERS)
+    assert resp.status_code == 422
+    assert resp.json()["code"] == "CRM_VALIDATION_ERROR"
+
+
+def test_patch_invalid_mobile_422(client):
+    created = create_contact(client)
+    resp = client.patch(f"/api/crm/contacts/{created['id']}",
+                        json={"mobile": "bad mobile @@@", "updated_at":
+                              created["updated_at"]},
+                        headers=HEADERS)
+    assert resp.status_code == 422
+    assert resp.json()["code"] == "CRM_VALIDATION_ERROR"

@@ -23,7 +23,9 @@ class ContactCreate(BaseModel):
     company_id: uuid.UUID
     name: str = Field(min_length=1, max_length=200)
     title: str | None = Field(default=None, max_length=200)
-    mobile: str | None = Field(default=None, max_length=50)
+    # Light format validation: optional leading +, digits with separators.
+    mobile: str | None = Field(default=None, max_length=50,
+                               pattern=r"^\+?[0-9][0-9\-\s]{1,30}$")
     email: EmailStr | None = None
     member_identity: str | None = Field(default=None, max_length=100)
 
@@ -34,7 +36,8 @@ class ContactPatch(BaseModel):
     company_id: uuid.UUID | None = None
     name: str | None = Field(default=None, min_length=1, max_length=200)
     title: str | None = Field(default=None, max_length=200)
-    mobile: str | None = Field(default=None, max_length=50)
+    mobile: str | None = Field(default=None, max_length=50,
+                               pattern=r"^\+?[0-9][0-9\-\s]{1,30}$")
     email: EmailStr | None = None
     member_identity: str | None = Field(default=None, max_length=100)
     updated_at: datetime  # optimistic-lock token, required

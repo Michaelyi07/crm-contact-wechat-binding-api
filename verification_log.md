@@ -45,10 +45,10 @@ crm\schemas.py                           51      0   100%
 crm\services\contact_service.py          94      3    97%   79, 89, 115
 ------------------------------------------------------------------------
 TOTAL                                   316      4    99%
-============================= 40 passed in 27.11s =============================
+============================= 43 passed in 25.11s =============================
 ```
 
-40 passed, total coverage 99% (>= 80%).
+43 passed, total coverage 99% (>= 80%).
 
 ## 2. Per-AC gates (`verify_gates.py`)
 
@@ -144,7 +144,7 @@ HTTP 404
 
 | AC | Where |
 |---|---|
-| 1. Six endpoints, success+failure each, coverage >= 80% | all of `tests/test_contacts_crud.py` + `tests/test_wechat_binding.py` (40 tests, 99%) |
+| 1. Six endpoints, success+failure each, coverage >= 80% | all of `tests/test_contacts_crud.py` + `tests/test_wechat_binding.py` (43 tests, 99%) |
 | 2. Duplicate unionid -> 409, first binding unchanged | `tests/test_wechat_binding.py::test_duplicate_bind_409_and_first_binding_unchanged` |
 | 3. Unbind -> revoked, cleared, re-bindable | `tests/test_wechat_binding.py::test_unbind_revokes_clears_and_unionid_rebindable`, `::test_unbind_originals_survive_only_in_change_history` |
 | 4. PATCH with wechat_unionid -> 422 | `tests/test_contacts_crud.py::test_patch_wechat_unionid_422_crm_immutable_field`, `::test_patch_wechat_openid_and_bind_status_422_individually_and_combined` |

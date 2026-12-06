@@ -66,6 +66,14 @@ owned by the IAM ticket; this API only **receives** the resulting
 
 ## IAM integration points (stubs to be replaced by S2-IAM)
 
+> Security boundary note (anchored in the ticket's dependency clause — the
+> ticket allows interface stubs while S2-IAM is not ready, and code2Session
+> belongs to IAM): the shared-token check below is the documented stub.
+> Transport security (HTTPS / TLS termination at the gateway) and full
+> service-to-service authentication (request signature / nonce / mTLS) are
+> deployment and IAM concerns that land with S2-IAM; this repo's job is the
+> enforced, fail-closed token check plus the real permission-code gate.
+
 | Stub (file) | Current stub behaviour | Swap point for S2-IAM |
 |---|---|---|
 | `crm/deps.py: get_identity` | Reads `X-Org-Id` / `X-Site-Id` / `X-User-Id` headers (fictional defaults when absent); grants the four ticket permission codes | Replace with the real IAM login-context dependency (org_id must come from the authenticated session) |
