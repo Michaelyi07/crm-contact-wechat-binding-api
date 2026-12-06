@@ -11,3 +11,4 @@ evidence/submit_*.py
 htmlcov/
 solution_text.txt
 *.precheck_bak_*.docx
+evidence/waiter_result_*.json
