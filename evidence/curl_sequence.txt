@@ -1,0 +1,52 @@
+=== env ===
+Windows 10 (win32) / Python 3.13.14 (venv D:/tmp/delivery-venvs/2788) / FastAPI 0.165.2 / SQLAlchemy 2.0.44 / Alembic 1.20.1 / psycopg 3.x / PostgreSQL 16.9 @ 127.0.0.1:5433 (db crm_2788)
+server: python -m uvicorn crm.app:app --port 8080 (DATABASE_URL=postgresql+psycopg://postgres@127.0.0.1:5433/crm_2788, CRM_INTERNAL_SERVICE_TOKEN set, migration 0001 applied via alembic upgrade head)
+
+=== 1. create -> 201 ===
+{"id":"b77fd6d0-8946-4b36-af67-36a6df0cecf0","org_id":"00000000-0000-4000-8000-000000000001","site_id":"00000000-0000-4000-8000-000000000002","company_id":"00000000-0000-4000-8000-000000000010","name":"Zhang San (fictional)","title":"Procurement Lead","mobile":null,"email":"zhangsan.fictional@example.com","member_identity":null,"wechat_unionid":null,"wechat_openid":null,"wechat_bind_status":"unbound","wechat_bound_at":null,"created_at":"2026-12-06T13:01:19.844609+08:00","created_by":"00000000-0000-4000-8000-000000000003","updated_at":"2026-12-06T13:01:19.844609+08:00","deleted_at":null}
+HTTP 201
+
+=== 2. PATCH with stale updated_at -> 409 CRM_CONFLICT ===
+{"code":"CRM_CONFLICT","message":"Contact was modified by someone else; refresh and retry.","details":{"current_updated_at":"2026-12-06T13:01:19.844609+08:00"}}
+HTTP 409
+
+=== 3. PATCH wechat_unionid -> 422 CRM_IMMUTABLE_FIELD ===
+{"code":"CRM_IMMUTABLE_FIELD","message":"WeChat identity fields cannot be modified via PATCH.","details":{"fields":["wechat_unionid"]}}
+HTTP 422
+
+=== 4. bind WITHOUT service token -> 403 CRM_FORBIDDEN (service callers only) ===
+{"code":"CRM_FORBIDDEN","message":"Internal endpoints accept service callers only.","details":{"required_permission":"crm.contact.wechat_bind"}}
+HTTP 403
+
+=== 5. bind contact 1 with service token -> 200 bound ===
+{"id":"b77fd6d0-8946-4b36-af67-36a6df0cecf0","org_id":"00000000-0000-4000-8000-000000000001","site_id":"00000000-0000-4000-8000-000000000002","company_id":"00000000-0000-4000-8000-000000000010","name":"Zhang San (fictional)","title":"Procurement Lead","mobile":null,"email":"zhangsan.fictional@example.com","member_identity":null,"wechat_unionid":"unionid-demo-1","wechat_openid":"openid-demo-1","wechat_bind_status":"bound","wechat_bound_at":"2026-12-06T05:01:23.647492Z","created_at":"2026-12-06T13:01:19.844609+08:00","created_by":"00000000-0000-4000-8000-000000000003","updated_at":"2026-12-06T05:01:23.648832Z","deleted_at":null}
+HTTP 200
+
+=== 6. duplicate unionid bind on contact 2 -> 409 CRM_WECHAT_ALREADY_BOUND ===
+{"code":"CRM_WECHAT_ALREADY_BOUND","message":"This unionid is already bound to another contact.","details":{"bound_contact_id":"b77fd6d0-8946-4b36-af67-36a6df0cecf0"}}
+HTTP 409
+--- re-read contact 1: first binding still unchanged (bound) ---
+{"id":"b77fd6d0-8946-4b36-af67-36a6df0cecf0","org_id":"00000000-0000-4000-8000-000000000001","site_id":"00000000-0000-4000-8000-000000000002","company_id":"00000000-0000-4000-8000-000000000010","name":"Zhang San (fictional)","title":"Procurement Lead","mobile":null,"email":"zhangsan.fictional@example.com","member_identity":null,"wechat_unionid":"unionid-demo-1","wechat_openid":"openid-demo-1","wechat_bind_status":"bound","wechat_bound_at":"2026-12-06T13:01:23.647492+08:00","created_at":"2026-12-06T13:01:19.844609+08:00","created_by":"00000000-0000-4000-8000-000000000003","updated_at":"2026-12-06T13:01:23.648832+08:00","deleted_at":null}
+HTTP 200
+
+=== 7. unbind contact 1 -> 200 revoked, unionid/openid cleared ===
+{"id":"b77fd6d0-8946-4b36-af67-36a6df0cecf0","org_id":"00000000-0000-4000-8000-000000000001","site_id":"00000000-0000-4000-8000-000000000002","company_id":"00000000-0000-4000-8000-000000000010","name":"Zhang San (fictional)","title":"Procurement Lead","mobile":null,"email":"zhangsan.fictional@example.com","member_identity":null,"wechat_unionid":null,"wechat_openid":null,"wechat_bind_status":"revoked","wechat_bound_at":null,"created_at":"2026-12-06T13:01:19.844609+08:00","created_by":"00000000-0000-4000-8000-000000000003","updated_at":"2026-12-06T13:01:23.648832+08:00","deleted_at":null}
+HTTP 200
+
+=== 8. re-bind freed unionid to contact 2 -> 200 ===
+{"id":"0033201a-c561-4763-809f-30bd4bb79e63","org_id":"00000000-0000-4000-8000-000000000001","site_id":"00000000-0000-4000-8000-000000000002","company_id":"00000000-0000-4000-8000-000000000010","name":"Li Si (fictional)","title":null,"mobile":null,"email":null,"member_identity":null,"wechat_unionid":"unionid-demo-1","wechat_openid":"openid-demo-1","wechat_bind_status":"bound","wechat_bound_at":"2026-12-06T05:01:26.882789Z","created_at":"2026-12-06T13:01:23.994805+08:00","created_by":"00000000-0000-4000-8000-000000000003","updated_at":"2026-12-06T05:01:26.883141Z","deleted_at":null}
+HTTP 200
+
+=== 9. soft delete contact 2 -> 204, then GET -> 404 CRM_CONTACT_NOT_FOUND ===
+HTTP 204
+{"code":"CRM_CONTACT_NOT_FOUND","message":"Contact not found.","details":{"contact_id":"0033201a-c561-4763-809f-30bd4bb79e63"}}
+HTTP 404
+
+=== 10. change history holds original unionid after unbind (psql) ===
+  change_type  |  old_unionid   
+---------------+----------------
+ wechat_bind   | 
+ wechat_unbind | unionid-demo-1
+ wechat_bind   | 
+(3 rows)
+

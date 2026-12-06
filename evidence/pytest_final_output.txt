@@ -1,0 +1,68 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- D:\tmp\delivery-venvs\2788\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: <repo-root>
+configfile: pytest.ini
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 40 items
+
+<repo-root>\tests\test_contacts_crud.py::test_post_contact_success PASSED [  2%]
+<repo-root>\tests\test_contacts_crud.py::test_post_contact_failure_missing_name PASSED [  5%]
+<repo-root>\tests\test_contacts_crud.py::test_post_contact_failure_invalid_uuid PASSED [  7%]
+<repo-root>\tests\test_contacts_crud.py::test_get_contact_success PASSED [ 10%]
+<repo-root>\tests\test_contacts_crud.py::test_get_contact_cross_org_returns_404_crm_contact_not_found PASSED [ 12%]
+<repo-root>\tests\test_contacts_crud.py::test_get_contact_after_soft_delete_returns_404 PASSED [ 15%]
+<repo-root>\tests\test_contacts_crud.py::test_get_contact_unknown_id_404 PASSED [ 17%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_contact_success PASSED [ 20%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_optimistic_lock_stale_updated_at_409_crm_conflict PASSED [ 22%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_optimistic_lock_two_stale_writers_only_first_wins PASSED [ 25%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_missing_updated_at_422 PASSED [ 27%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_wechat_unionid_422_crm_immutable_field PASSED [ 30%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_wechat_openid_and_bind_status_422_individually_and_combined PASSED [ 32%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_cross_org_404 PASSED [ 35%]
+<repo-root>\tests\test_contacts_crud.py::test_delete_soft_and_row_invisible_afterwards PASSED [ 37%]
+<repo-root>\tests\test_contacts_crud.py::test_delete_failure_unknown_id_404 PASSED [ 40%]
+<repo-root>\tests\test_contacts_crud.py::test_soft_deleted_row_still_in_database PASSED [ 42%]
+<repo-root>\tests\test_contacts_crud.py::test_error_body_shape_is_code_message_details PASSED [ 45%]
+<repo-root>\tests\test_contacts_crud.py::test_change_history_records_create_and_delete PASSED [ 47%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_null_clears_nullable_field PASSED [ 50%]
+<repo-root>\tests\test_contacts_crud.py::test_patch_null_on_non_nullable_field_422 PASSED [ 52%]
+<repo-root>\tests\test_contacts_crud.py::test_unknown_route_404_uses_unified_error_body PASSED [ 55%]
+<repo-root>\tests\test_contacts_crud.py::test_wrong_method_405_uses_unified_error_body PASSED [ 57%]
+<repo-root>\tests\test_wechat_binding.py::test_duplicate_bind_409_and_first_binding_unchanged PASSED [ 60%]
+<repo-root>\tests\test_wechat_binding.py::test_unbind_revokes_clears_and_unionid_rebindable PASSED [ 62%]
+<repo-root>\tests\test_wechat_binding.py::test_unbind_originals_survive_only_in_change_history PASSED [ 65%]
+<repo-root>\tests\test_wechat_binding.py::test_unbind_already_revoked_409 PASSED [ 67%]
+<repo-root>\tests\test_wechat_binding.py::test_unbind_never_bound_409 PASSED [ 70%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_cross_org_contact_404 PASSED [ 72%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_unknown_contact_404 PASSED [ 75%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_contact_already_bound_to_different_unionid_409 PASSED [ 77%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_same_contact_same_unionid_idempotent PASSED [ 80%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_missing_unionid_422 PASSED [ 82%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_missing_openid_422 PASSED [ 85%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_after_soft_delete_frees_unionid PASSED [ 87%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_recorded_in_change_history PASSED [ 90%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_without_service_token_403 PASSED [ 92%]
+<repo-root>\tests\test_wechat_binding.py::test_bind_with_wrong_service_token_403 PASSED [ 95%]
+<repo-root>\tests\test_wechat_binding.py::test_unbind_without_service_token_403 PASSED [ 97%]
+<repo-root>\tests\test_wechat_binding.py::test_concurrent_bind_race_maps_integrity_error_to_409 PASSED [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.14-final-0 _______________
+
+Name                                                                                                     Stmts   Miss  Cover   Missing
+--------------------------------------------------------------------------------------------------------------------------------------
+<repo-root>\crm\__init__.py                       0      0   100%
+<repo-root>\crm\api\__init__.py                   0      0   100%
+<repo-root>\crm\api\contacts.py                  39      0   100%
+<repo-root>\crm\app.py                           15      0   100%
+<repo-root>\crm\db.py                            16      0   100%
+<repo-root>\crm\deps.py                          33      1    97%   104
+<repo-root>\crm\errors.py                        23      0   100%
+<repo-root>\crm\models.py                        45      0   100%
+<repo-root>\crm\schemas.py                       51      0   100%
+<repo-root>\crm\services\__init__.py              0      0   100%
+<repo-root>\crm\services\contact_service.py      94      3    97%   79, 89, 115
+--------------------------------------------------------------------------------------------------------------------------------------
+TOTAL                                                                                                      316      4    99%
+============================= 40 passed in 23.87s =============================
